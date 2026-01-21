@@ -1,0 +1,21 @@
+name: Workflow on staging branch
+
+on:
+  push:
+    branches: ["staging"]
+
+jobs:
+  job-on-ubuntu:
+    runs-on: ubuntu-latest
+    steps:
+      - run: date
+      - run: pwd
+  job-on-windows:
+    needs: ["job-on-ubuntu"]
+    name: a job running on windows
+    runs-on: windows-latest
+    steps:
+      - name: First step in dependent job
+        run: date
+      - run: pwd
+
